@@ -4,7 +4,7 @@ A responsive, single-page website for CircleSpy Detective Agency in Bangalore.
 
 ## Preview
 
-Open `index.html` in a browser. The page uses remote Unsplash photography and Google Fonts.
+Open `index.html` in a browser. Original, locally stored SVG illustrations are used throughout; Google Fonts are loaded remotely.
 
 ## Business details
 
