@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071311">
+    <meta name="description" content="CircleSpy Detective Agency in Bangalore. Discreet, professional investigative services. Call 6363499280.">
+    <title>CircleSpy — Private Investigation, Bangalore</title>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #071311;
+        --panel: #0c1b19;
+        --panel-soft: #102421;
+        --aqua: #80e5d4;
+        --aqua-deep: #42c7b5;
+        --gold: #d7b46a;
+        --paper: #f0f3ef;
+        --muted: #a4b4af;
+        --line: rgba(207, 238, 230, .13);
+        --sans: "DM Sans", sans-serif;
+        --display: "Manrope", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--ink);
+        color: var(--paper);
+        font-family: var(--sans);
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      a { color: inherit; text-decoration: none; }
+      img { display: block; width: 100%; }
+      .wrap { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--aqua);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .19em;
+        text-transform: uppercase;
+      }
+      .eyebrow::before { width: 24px; height: 1px; background: var(--gold); content: ""; }
+      h1, h2, h3, p { margin-top: 0; }
+      h1, h2, h3 { font-family: var(--display); }
+      h2 { margin-bottom: 16px; font-size: clamp(32px, 4vw, 48px); line-height: 1.12; letter-spacing: -.045em; }
+      .section-intro { max-width: 580px; color: var(--muted); }
+
+      .topbar {
+        border-bottom: 1px solid var(--line);
+        color: #b7c8c1;
+        font-size: 11px;
+        letter-spacing: .08em;
+      }
+      .topbar .wrap { min-height: 36px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+      .topbar a:hover, .nav-links a:hover { color: var(--aqua); }
+      .topbar-right { display: flex; gap: 22px; }
+
+      header {
+        position: relative;
+        z-index: 4;
+        background: rgba(7, 19, 17, .92);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(14px);
+      }
+      .nav { min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+      .brand { display: inline-flex; align-items: center; gap: 12px; }
+      .brand-mark { width: 54px; height: 42px; flex: 0 0 auto; }
+      .brand-name { font: 800 17px/1 var(--display); letter-spacing: .18em; }
+      .brand-sub { margin-top: 6px; color: var(--muted); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; }
+      .nav-links { display: flex; align-items: center; gap: clamp(16px, 3vw, 34px); color: #c1ccc8; font-size: 13px; }
+      .nav-cta, .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 46px;
+        padding: 0 20px;
+        border: 1px solid var(--aqua);
+        background: var(--aqua);
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: .04em;
+        transition: .2s ease;
+      }
+      .nav-cta:hover, .button:hover { background: transparent; color: var(--aqua); }
+      .button-outline { border-color: rgba(240, 243, 239, .32); background: transparent; color: var(--paper); }
+      .button-outline:hover { border-color: var(--aqua); color: var(--aqua); }
+
+      .hero {
+        position: relative;
+        min-height: 640px;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        background: #0b1716;
+      }
+      .hero::before {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, rgba(5, 15, 14, .97) 0%, rgba(5, 15, 14, .83) 45%, rgba(5, 15, 14, .18) 100%),
+          linear-gradient(0deg, rgba(5, 15, 14, .62), transparent 40%),
+          url("https://images.unsplash.com/photo-1453873531674-2151bcd01707?auto=format&fit=crop&w=2000&q=85") center 48% / cover;
+        content: "";
+      }
+      .hero::after {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at 68% 48%, transparent 0, rgba(5, 15, 14, .17) 58%, rgba(5, 15, 14, .6) 100%);
+        content: "";
+        pointer-events: none;
+      }
+      .hero-content { position: relative; z-index: 1; width: min(650px, 100%); padding-block: 100px; }
+      .hero h1 { margin: 22px 0 20px; font-size: clamp(46px, 7.3vw, 88px); font-weight: 600; line-height: .99; letter-spacing: -.065em; }
+      .hero h1 span { color: var(--aqua); }
+      .hero-copy { max-width: 510px; margin-bottom: 30px; color: #c2cec9; font-size: 17px; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+      .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 35px; color: #c4cfcb; font-size: 11px; letter-spacing: .08em; }
+      .hero-note::before { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 14px var(--gold); content: ""; }
+      .hero-index { position: absolute; right: 0; bottom: 36px; z-index: 1; color: rgba(240, 243, 239, .62); font-size: 10px; letter-spacing: .19em; writing-mode: vertical-rl; }
+
+      .trust-strip { background: #0b1917; border-block: 1px solid var(--line); }
+      .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+      .trust-item { display: flex; align-items: center; gap: 14px; min-height: 98px; padding: 18px 24px; border-right: 1px solid var(--line); }
+      .trust-item:first-child { padding-left: 0; }
+      .trust-item:last-child { border: 0; }
+      .trust-num { color: var(--gold); font: 600 24px/1 var(--display); }
+      .trust-label { color: #cad3d0; font-size: 12px; line-height: 1.4; }
+
+      section { padding-block: 100px; }
+      .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 42px; }
+      .section-heading h2 { max-width: 550px; margin-bottom: 0; }
+      .services { background: #091614; }
+      .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .service-card {
+        position: relative;
+        min-height: 300px;
+        padding: 29px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        transition: border-color .2s, transform .2s;
+      }
+      .service-card:hover { transform: translateY(-4px); border-color: rgba(128, 229, 212, .55); }
+      .service-card::after { position: absolute; right: -25px; bottom: -42px; width: 150px; height: 150px; border: 1px solid rgba(128, 229, 212, .12); border-radius: 50%; box-shadow: 0 0 0 18px rgba(128, 229, 212, .025), 0 0 0 38px rgba(128, 229, 212, .02); content: ""; }
+      .service-icon { display: grid; width: 44px; height: 44px; place-items: center; margin-bottom: 42px; border: 1px solid rgba(128, 229, 212, .3); color: var(--aqua); }
+      .service-icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+      .service-card h3 { margin-bottom: 10px; font-size: 19px; letter-spacing: -.02em; }
+      .service-card p { max-width: 340px; margin-bottom: 0; color: var(--muted); font-size: 13px; }
+      .service-number { position: absolute; top: 28px; right: 29px; color: rgba(215, 180, 106, .78); font: 600 12px var(--display); letter-spacing: .12em; }
+
+      .about-layout { display: grid; grid-template-columns: 1.03fr .97fr; align-items: center; gap: 8%; }
+      .about-visual { position: relative; min-height: 500px; }
+      .about-visual img { position: absolute; inset: 0 10% 12% 0; width: 82%; height: 88%; object-fit: cover; filter: saturate(.72); }
+      .about-visual::before { position: absolute; z-index: 1; inset: 12% 0 0 22%; border: 1px solid rgba(128, 229, 212, .56); content: ""; }
+      .about-visual::after { position: absolute; z-index: 2; right: 4%; bottom: 2%; width: 42%; height: 38%; border: 8px solid var(--ink); background: url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80") center / cover; content: ""; }
+      .about-copy p { color: var(--muted); }
+      .about-copy .section-intro { margin-block: 19px 24px; font-size: 16px; }
+      .check-list { display: grid; gap: 12px; margin: 25px 0 30px; padding: 0; list-style: none; }
+      .check-list li { display: flex; align-items: center; gap: 11px; color: #d4dfda; font-size: 13px; }
+      .check-list li::before { display: grid; width: 18px; height: 18px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(128, 229, 212, .6); color: var(--aqua); content: "✓"; font-size: 11px; }
+
+      .gallery { padding-top: 86px; background: #0a1715; }
+      .gallery-grid { display: grid; grid-template-columns: 1.18fr .82fr 1fr 1fr; grid-template-rows: 225px 225px; gap: 12px; }
+      .gallery-item { position: relative; min-width: 0; overflow: hidden; background: var(--panel); }
+      .gallery-item:first-child { grid-row: span 2; }
+      .gallery-item:nth-child(4) { grid-column: span 2; }
+      .gallery-item img { height: 100%; object-fit: cover; opacity: .8; transition: transform .6s, opacity .4s; }
+      .gallery-item:hover img { transform: scale(1.05); opacity: 1; }
+      .gallery-item::after { position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgba(4, 12, 11, .8)); content: ""; }
+      .gallery-caption { position: absolute; right: 18px; bottom: 15px; left: 18px; z-index: 1; color: #fff; font: 600 12px var(--display); letter-spacing: .07em; text-transform: uppercase; }
+
+      .process { background: var(--panel); }
+      .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 45px; }
+      .process-step { padding-top: 20px; border-top: 1px solid rgba(128, 229, 212, .35); }
+      .process-step .step { color: var(--gold); font-size: 11px; letter-spacing: .15em; }
+      .process-step h3 { margin: 16px 0 9px; font-size: 18px; }
+      .process-step p { max-width: 240px; color: var(--muted); font-size: 13px; }
+
+      .contact { position: relative; overflow: hidden; background: #071311; }
+      .contact::before { position: absolute; top: -250px; right: -160px; width: 560px; height: 560px; border: 1px solid rgba(128, 229, 212, .12); border-radius: 50%; box-shadow: 0 0 0 40px rgba(128, 229, 212, .02), 0 0 0 100px rgba(128, 229, 212, .02); content: ""; }
+      .contact-layout { position: relative; display: grid; grid-template-columns: .9fr 1.1fr; gap: 10%; }
+      .contact-copy h2 { margin-top: 18px; }
+      .contact-copy > p { max-width: 380px; color: var(--muted); }
+      .contact-details { display: grid; gap: 22px; padding-top: 6px; }
+      .detail { display: grid; grid-template-columns: 38px 1fr; gap: 15px; align-items: start; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+      .detail-icon { color: var(--aqua); }
+      .detail-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+      .detail-label { display: block; margin-bottom: 4px; color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+      .detail-value { color: #e0e8e4; font-size: 14px; }
+      .detail a:hover { color: var(--aqua); }
+      .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+      footer { padding-block: 27px; border-top: 1px solid var(--line); color: #8d9d97; font-size: 11px; }
+      .footer-row { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+      .footer-brand { color: #d7e1dc; letter-spacing: .12em; font-weight: 700; }
+      .footer-links { display: flex; gap: 20px; }
+      .footer-links a:hover { color: var(--aqua); }
+      .mobile-cta { display: none; }
+
+      @media (max-width: 850px) {
+        .nav-links { gap: 16px; }
+        .nav-links a:nth-child(3) { display: none; }
+        .trust-grid { grid-template-columns: repeat(2, 1fr); }
+        .trust-item:nth-child(2) { border-right: 0; }
+        .trust-item:nth-child(3), .trust-item:nth-child(4) { border-top: 1px solid var(--line); }
+        .trust-item:nth-child(3) { padding-left: 0; }
+        .service-grid { grid-template-columns: repeat(2, 1fr); }
+        .about-layout { grid-template-columns: 1fr 1fr; gap: 6%; }
+        .about-visual { min-height: 420px; }
+        .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 250px 180px 180px; }
+        .gallery-item:first-child { grid-row: span 2; }
+        .gallery-item:nth-child(4) { grid-column: auto; }
+        .process-grid { grid-template-columns: repeat(2, 1fr); row-gap: 22px; }
+      }
+      @media (max-width: 600px) {
+        .wrap { width: min(100% - 36px, 500px); }
+        .topbar { font-size: 10px; }
+        .topbar .wrap { justify-content: center; min-height: 34px; }
+        .topbar-right { display: none; }
+        .nav { min-height: 70px; }
+        .brand-mark { width: 46px; }
+        .brand-name { font-size: 15px; }
+        .nav-links { gap: 0; }
+        .nav-links a:not(.nav-cta) { display: none; }
+        .nav-cta { min-height: 39px; padding-inline: 12px; font-size: 11px; }
+        .hero { min-height: 620px; }
+        .hero::before { background-position: 58% center; }
+        .hero-content { padding-block: 80px; }
+        .hero h1 { font-size: clamp(49px, 13vw, 68px); }
+        .hero-copy { font-size: 15px; }
+        .hero-index { right: 0; bottom: 18px; }
+        .button { min-height: 44px; padding-inline: 16px; }
+        .trust-item { min-height: 84px; padding: 15px 12px; gap: 10px; }
+        .trust-num { font-size: 20px; }
+        .trust-label { font-size: 10px; }
+        section { padding-block: 74px; }
+        .section-heading { display: block; margin-bottom: 30px; }
+        .section-heading .section-intro { margin-top: 16px; }
+        .service-grid { grid-template-columns: 1fr; gap: 10px; }
+        .service-card { min-height: 250px; padding: 24px; }
+        .service-icon { margin-bottom: 27px; }
+        .about-layout { grid-template-columns: 1fr; gap: 45px; }
+        .about-visual { min-height: 380px; order: 2; }
+        .about-copy { order: 1; }
+        .gallery { padding-top: 70px; }
+        .gallery-grid { grid-template-rows: 220px 155px 155px; gap: 8px; }
+        .gallery-caption { right: 10px; bottom: 10px; left: 10px; font-size: 10px; }
+        .process-grid { gap: 12px; }
+        .process-step { padding-top: 14px; }
+        .process-step h3 { font-size: 16px; }
+        .process-step p { font-size: 12px; }
+        .contact-layout { grid-template-columns: 1fr; gap: 36px; }
+        .footer-row { flex-direction: column; align-items: flex-start; }
+        .mobile-cta { position: fixed; right: 12px; bottom: 12px; left: 12px; z-index: 8; display: flex; justify-content: center; box-shadow: 0 8px 30px #0009; }
+        footer { padding-bottom: 78px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="wrap">
+        <span>PRIVATE INVESTIGATIONS · BENGALURU, INDIA</span>
+        <div class="topbar-right">
+          <a href="tel:+916363499280">+91 63634 99280</a>
+          <a href="https://www.circle-spy.com">www.circle-spy.com</a>
+        </div>
+      </div>
+    </div>
+
+    <header>
+      <nav class="nav wrap" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="CircleSpy home">
+          <svg class="brand-mark" viewBox="0 0 120 90" role="img" aria-label="CircleSpy golden winged circle">
+            <path d="M56 39 5 17l35 30-28-3 39 19M64 39l51-22-35 30 28-3-39 19" fill="none" stroke="#d7b46a" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+            <circle cx="60" cy="48" r="20" fill="#d7b46a"/>
+            <circle cx="60" cy="48" r="10" fill="#071311"/>
+            <path d="M53 75h14" stroke="#d7b46a" stroke-linecap="round" stroke-width="4"/>
+          </svg>
+          <span>
+            <span class="brand-name">CIRCLESPY</span>
+            <span class="brand-sub">Private investigators</span>
+          </span>
+        </a>
+        <div class="nav-links">
+          <a href="#services">Services</a>
+          <a href="#about">Our approach</a>
+          <a href="#gallery">Field notes</a>
+          <a class="nav-cta" href="#contact">Speak to an investigator <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="wrap">
+          <div class="hero-content">
+            <span class="eyebrow">Clarity when it matters</span>
+            <h1>Find the facts.<br><span>Move forward.</span></h1>
+            <p class="hero-copy">Discreet, thoughtful investigative support for personal and business matters in Bangalore. Get a clear first conversation, without pressure.</p>
+            <div class="hero-actions">
+              <a class="button" href="tel:+916363499280">Call +91 63634 99280 <span aria-hidden="true">↗</span></a>
+              <a class="button button-outline" href="#services">Explore services <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-note">Confidential enquiries · Bangalore &amp; beyond</div>
+          </div>
+        </div>
+        <span class="hero-index">CIRCLESPY · BENGALURU · 01 / 04</span>
+      </section>
+
+      <div class="trust-strip" aria-label="Our working principles">
+        <div class="wrap trust-grid">
+          <div class="trust-item"><span class="trust-num">01</span><span class="trust-label">Discretion<br>at every step</span></div>
+          <div class="trust-item"><span class="trust-num">02</span><span class="trust-label">A considered<br>first conversation</span></div>
+          <div class="trust-item"><span class="trust-num">03</span><span class="trust-label">Clear scope<br>before action</span></div>
+          <div class="trust-item"><span class="trust-num">04</span><span class="trust-label">Bangalore-based<br>local knowledge</span></div>
+        </div>
+      </div>
+
+      <section class="services" id="services">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">What we can help with</span>
+              <h2>Answers for the questions that matter.</h2>
+            </div>
+            <p class="section-intro">Every situation is different. Start with a confidential conversation to discuss your concerns, what is appropriate, and what the next steps could look like.</p>
+          </div>
+          <div class="service-grid">
+            <article class="service-card">
+              <span class="service-number">01 / PERSONAL</span>
+              <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.1 3.6-7 8-7s8 2.9 8 7"/></svg></div>
+              <h3>Personal investigations</h3>
+              <p>Careful, discreet support for sensitive personal concerns. We begin by listening and understanding the facts you need to establish.</p>
+            </article>
+            <article class="service-card">
+              <span class="service-number">02 / BACKGROUND</span>
+              <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M8 10h5M10.5 7.5v5"/></svg></div>
+              <h3>Background enquiries</h3>
+              <p>Structured enquiries to help you make informed decisions about a person or situation, within applicable laws and agreed scope.</p>
+            </article>
+            <article class="service-card">
+              <span class="service-number">03 / RELATIONSHIPS</span>
+              <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.6-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.4-8 11-8 11Z"/><path d="M8 12h8"/></svg></div>
+              <h3>Relationship concerns</h3>
+              <p>Private guidance for difficult relationship questions, handled with sensitivity, care, and respect for everyone involved.</p>
+            </article>
+            <article class="service-card">
+              <span class="service-number">04 / BUSINESS</span>
+              <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h1m4 0h1m-6 4h1m4 0h1m-5 7v-4h4v4"/></svg></div>
+              <h3>Corporate enquiries</h3>
+              <p>Support for organisations seeking clarity on workplace, due diligence, or other business-related concerns.</p>
+            </article>
+            <article class="service-card">
+              <span class="service-number">05 / VERIFICATION</span>
+              <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 8.3 8 10 4.6-1.7 8-5 8-10V6l-8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg></div>
+              <h3>Verification &amp; due diligence</h3>
+              <p>Practical fact-finding to help clarify details before an important personal or professional decision.</p>
+            </article>
+            <article class="service-card">
+              <span class="service-number">06 / CONSULTATION</span>
+              <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8m-8 4h5"/></svg></div>
+              <h3>Confidential consultation</h3>
+              <p>Not sure where to begin? Talk through your situation and explore suitable, lawful options before deciding what to do.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="wrap about-layout">
+          <div class="about-visual">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1100&q=85" alt="Misty city skyline at dusk" loading="lazy">
+          </div>
+          <div class="about-copy">
+            <span class="eyebrow">A thoughtful approach</span>
+            <h2>Professional. Private. Person to person.</h2>
+            <p class="section-intro">When uncertainty weighs on you, the first step should feel straightforward. CircleSpy offers a private point of contact in Bangalore to hear your concerns and help you consider a practical way forward.</p>
+            <p>We believe good investigative work begins with the right questions, a clearly defined scope, and respect for privacy. We will discuss your objectives and appropriate next steps before any work begins.</p>
+            <ul class="check-list">
+              <li>Listen first; understand the situation</li>
+              <li>Discuss scope and expectations clearly</li>
+              <li>Keep communication discreet and respectful</li>
+            </ul>
+            <a class="button button-outline" href="#contact">Arrange a confidential call <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery" id="gallery">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">CircleSpy, in focus</span>
+              <h2>Quiet observation.<br>Clear perspective.</h2>
+            </div>
+            <p class="section-intro">A visual impression of the patience, attention, and perspective that careful fact-finding calls for.</p>
+          </div>
+          <div class="gallery-grid">
+            <figure class="gallery-item">
+              <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=85" alt="City lights stretching into the evening" loading="lazy">
+              <figcaption class="gallery-caption">The wider picture</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="Research and notes on a desk" loading="lazy">
+              <figcaption class="gallery-caption">Details matter</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85" alt="A quiet road through the mountains" loading="lazy">
+              <figcaption class="gallery-caption">A measured approach</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=85" alt="A modern, light-filled office interior" loading="lazy">
+              <figcaption class="gallery-caption">Business clarity</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=900&q=85" alt="A notebook open for careful planning" loading="lazy">
+              <figcaption class="gallery-caption">Start with a conversation</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="process">
+        <div class="wrap">
+          <span class="eyebrow">How to get started</span>
+          <h2>A clear first step.</h2>
+          <p class="section-intro">A simple, considered process helps you understand your options before making a decision.</p>
+          <div class="process-grid">
+            <article class="process-step"><span class="step">STEP 01</span><h3>Reach out privately</h3><p>Call or send an enquiry at a time that works for you.</p></article>
+            <article class="process-step"><span class="step">STEP 02</span><h3>Share what matters</h3><p>Explain the situation and what you hope to clarify.</p></article>
+            <article class="process-step"><span class="step">STEP 03</span><h3>Discuss your options</h3><p>Review possible next steps, scope, and expectations together.</p></article>
+            <article class="process-step"><span class="step">STEP 04</span><h3>Decide with clarity</h3><p>Choose how to proceed once you have the information you need.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <div class="wrap contact-layout">
+          <div class="contact-copy">
+            <span class="eyebrow">Start a conversation</span>
+            <h2>Some answers begin with a call.</h2>
+            <p>Contact CircleSpy for a discreet first conversation about your concern. We are based in Indiranagar, Bangalore.</p>
+            <div class="contact-actions">
+              <a class="button" href="tel:+916363499280">Call the agency <span aria-hidden="true">↗</span></a>
+              <a class="button button-outline" href="https://www.circle-spy.com">Visit circle-spy.com</a>
+            </div>
+          </div>
+          <div class="contact-details">
+            <div class="detail">
+              <span class="detail-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.7a15 15 0 0 0 5.7 5.7l1.7-2 4 1.5v3c0 1.1-.9 2-2 2C10 19.4 4.6 14 4.6 5.5c0-1.1.9-2 2-2Z"/></svg></span>
+              <div><span class="detail-label">Call us</span><a class="detail-value" href="tel:+916363499280">+91 63634 99280</a></div>
+            </div>
+            <div class="detail">
+              <span class="detail-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+              <div><span class="detail-label">Find us</span><a class="detail-value" href="https://www.google.com/maps/search/?api=1&amp;query=91+Springboard%2C+80+Feet+Road%2C+HAL+Stage+3%2C+Indiranagar%2C+Bengaluru+560038" target="_blank" rel="noopener noreferrer">91 Springboard, 80 Feet Road,<br>HAL Stage 3, Indiranagar,<br>Bangalore 560038</a></div>
+            </div>
+            <div class="detail">
+              <span class="detail-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18m0-18a15 15 0 0 0 0 18"/></svg></span>
+              <div><span class="detail-label">Online</span><a class="detail-value" href="https://www.circle-spy.com">www.circle-spy.com</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-row">
+        <span class="footer-brand">CIRCLESPY <span style="color:#d7b46a">●</span></span>
+        <span>Private investigative enquiries · Bangalore, India</span>
+        <div class="footer-links"><a href="#services">Services</a><a href="#contact">Contact</a><a href="tel:+916363499280">Call</a></div>
+      </div>
+    </footer>
+    <a class="button mobile-cta" href="tel:+916363499280">Call CircleSpy · +91 63634 99280</a>
+  </body>
+</html>
