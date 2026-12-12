@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Bengaluru after dark</title>
+  <desc id="desc">Original illustrated night city scene in CircleSpy aqua and gold.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#102c31"/><stop offset="1" stop-color="#071311"/></linearGradient>
+    <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#17484a"/><stop offset="1" stop-color="#0b201f"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#80e5d4" stop-opacity=".55"/><stop offset="1" stop-color="#80e5d4" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v900H0z"/>
+  <circle cx="1150" cy="275" r="290" fill="url(#glow)"/>
+  <circle cx="1150" cy="275" r="58" fill="#d7b46a" opacity=".92"/>
+  <path fill="#102421" d="M0 540 170 470l120 58 150-145 170 154 145-97 160 102 160-185 160 147 155-92 210 118v370H0z"/>
+  <path fill="#091817" d="m0 660 170-96 132 82 164-194 128 133 139-95 159 137 130-202 145 121 132-109 401 130v333H0z"/>
+  <g fill="#80e5d4" opacity=".58">
+    <path d="M188 612h12v28h-12zm36-16h12v28h-12zm-36 58h12v28h-12zm235-131h13v30h-13zm35 16h13v30h-13zm-35 42h13v30h-13zm267 0h12v28h-12zm36-18h12v28h-12zm-36 58h12v28h-12zm296-68h13v30h-13zm36 18h13v30h-13zm-36 44h13v30h-13z"/>
+    <path d="M1300 584h13v30h-13zm36 15h13v30h-13zm-36 47h13v30h-13z" fill="#d7b46a"/>
+  </g>
+  <path fill="#0b1716" d="M0 766h1600v134H0z"/>
+  <path d="M0 800h1600M0 845h1600" stroke="#80e5d4" stroke-opacity=".14" stroke-width="2"/>
+  <path d="M1010 900V668l98-96 99 96v232" fill="url(#glass)" stroke="#80e5d4" stroke-opacity=".35" stroke-width="3"/>
+  <path d="M1108 572v328m-98-165h197" stroke="#80e5d4" stroke-opacity=".28" stroke-width="3"/>
+  <circle cx="1110" cy="690" r="90" fill="none" stroke="#d7b46a" stroke-opacity=".32" stroke-width="3"/>
+  <circle cx="1110" cy="690" r="58" fill="none" stroke="#80e5d4" stroke-opacity=".26" stroke-width="2"/>
+</svg>
