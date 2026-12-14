@@ -11,12 +11,14 @@ Status: Matrix E2EE architecture accepted; implementation and deployment are not
 - Public website remains a static marketing site. Messaging services run separately.
 
 ## Proposed architecture
-1. CircleSpy website links to a dedicated chat application.
-2. Chat application uses a maintained Matrix client implementation and Matrix Client-Server API.
-3. A dedicated, hardened Matrix Synapse deployment stores encrypted room events and routes messages.
-4. Each client conversation is private and invite-only. Client and administrator are the only members.
-5. The administrator uses one account on multiple verified devices. Cross-signing, device verification and encrypted key backup must be configured and tested.
-6. No plaintext message content is sent to analytics, application logs, email, or error reporting.
+1. CircleSpy's static GitHub Pages website links to a dedicated chat application at `chat.circle-spy.com`.
+2. The chat application uses matrix-js-sdk and the Matrix Client-Server API.
+3. etke.cc is the selected managed Matrix provider. Use its Cloud Hosting option so etke rents and maintains the VPS; CircleSpy does not administer a server.
+4. Use a Matrix homeserver identity/domain such as `matrix.circle-spy.com`, subject to etke confirming its custom-domain setup and DNS requirements. Keep the visitor UI at `chat.circle-spy.com` and the owner portal at `secure.circle-spy.com`.
+5. Each client conversation is a private encrypted direct room containing one pseudonymous visitor account and the CircleSpy owner account only.
+6. The owner uses one Matrix account across explicitly verified devices. Configure cross-signing, device verification and encrypted key backup.
+7. No plaintext message content is sent to analytics, application logs, email, or error reporting.
+8. GitHub stores source code only. Any small account-provisioning endpoint or edge function must keep secrets outside GitHub and the browser; it is not a self-managed Matrix server.
 
 Selected direction: Matrix using matrix-js-sdk with its Rust/WASM E2EE implementation and a dedicated self-hosted Synapse homeserver. This is not Signal Protocol or Criptext compatibility. Pin reviewed SDK/server versions, verify current browser support and advisories, and do not write custom cryptography.
 
@@ -32,7 +34,9 @@ Selected direction: Matrix using matrix-js-sdk with its Rust/WASM E2EE implement
 - Use TLS, MFA, rate limits, abuse controls, secure cookies, CSRF protections where applicable, and audited dependencies.
 - Keep secrets out of GitHub and browser bundles. Use server-side environment configuration or a secret manager.
 - Disable open registration for administrator accounts; create the single admin account through a controlled process.
-- Disable federation unless there is a documented requirement.
+- Visitor chat should require no SMS/email OTP. Prefer a server-created, random pseudonymous Matrix account per browser session, protected by rate limits and abuse controls. Never expose a Matrix registration shared secret or admin token in browser JavaScript.
+- Do not assume Matrix guest access is compatible with every E2EE client flow. Synapse guest accounts can join rooms explicitly marked for guest access and the Matrix spec exposes guest key endpoints, but guest support, encrypted-room creation, key persistence and recovery must be proven in the chosen matrix-js-sdk/Element version before selecting this route. If guest mode fails the E2EE tests, use a small serverless provisioning endpoint (e.g. an edge function) to create ordinary pseudonymous accounts without OTP; no dedicated server administration is needed.
+- Keep federation disabled unless there is a documented requirement.
 
 ## MVP journeys
 ### Client
@@ -53,21 +57,24 @@ Selected direction: Matrix using matrix-js-sdk with its Rust/WASM E2EE implement
 
 ## Proposed deployment
 - Public marketing site: existing GitHub Pages deployment.
-- Client application: dedicated subdomain, proposed chat.circle-spy.com.
-- Administrator application: separate protected route or subdomain, proposed secure.circle-spy.com.
-- Matrix homeserver: dedicated VPS and hostname, proposed matrix.circle-spy.com.
-- Database and storage: private to the VPS; disable media upload endpoints for text-only MVP.
-- DNS, TLS certificates, firewall, backups, monitoring, patching, and restore tests are required before launch.
+- Visitor chat UI: `chat.circle-spy.com` (GitHub Pages/static frontend where feasible).
+- Administrator portal: `secure.circle-spy.com` (separate protected frontend and authentication flow).
+- Matrix homeserver: `matrix.circle-spy.com` (etke-managed Cloud Hosting; confirm supported custom-domain routing with etke).
+- etke cloud hosting uses infrastructure rented and managed by etke; choose the smallest suitable hosted plan for the pilot and confirm capacity with etke.
+- Disable media uploads at the application and server layers for the text-only MVP.
+- Configure DNS and TLS according to etke's onboarding instructions; do not change DNS until etke provides the exact records and confirms the custom-domain arrangement.
 
-These hostnames are proposals only; no DNS or hosting changes have been made.
+These are selected target hostnames only; no DNS, hosting order, account, or deployment has been completed.
 
 ## Delivery milestones
-1. Architecture proof of concept: Matrix server, client SDK compatibility, private room creation, encryption and device verification.
-2. Server hardening: registration policy, federation policy, reverse proxy, TLS, firewall, backups, monitoring and retention.
-3. Client experience: branded name-entry flow, consent notice, conversation creation, safe return credential and text-only UI.
-4. Administrator experience: single owner account, MFA, inbox, replies, device verification and recovery.
-5. Security validation: unauthorized-room access tests, key/device tests, session tests, logging review, CSP/dependency review, backup/restore test and independent security review.
-6. Controlled launch: limited pilot, privacy notice, support process, then public website link.
+1. etke onboarding: request managed Cloud Hosting, Synapse, Element Web, custom Matrix domain support, backup/restore details, registration controls, and security/maintenance scope.
+2. Provisioning: complete etke order and payment directly with the provider; receive server/domain details and initial owner account securely.
+3. DNS: add only the exact records etke supplies for `matrix.circle-spy.com`; separately configure `chat.circle-spy.com` and `secure.circle-spy.com` for their frontends.
+4. E2EE proof of concept: test matrix-js-sdk Rust/WASM crypto, private direct rooms, guest or pseudonymous no-OTP account provisioning, device verification and recovery.
+5. Visitor experience: name-only entry, privacy notice, no OTP, one-to-one encrypted chat, safe return credential and no attachments.
+6. Owner experience: separate portal, password + WebAuthn/YubiKey, inbox, replies, owner device verification, key backup and recovery.
+7. Security validation: unauthorized-room access tests, ciphertext-only server storage, key/device tests, session tests, logging review, CSP/dependency review, backup/restore test and independent security review.
+8. Controlled pilot: invite a small group, test recovery and abuse controls, then enable the website entry point.
 
 ## Acceptance criteria
 - A client cannot discover or access another client's conversation.
@@ -82,6 +89,16 @@ These hostnames are proposals only; no DNS or hosting changes have been made.
 
 
 ## Confirmed interaction and UX decisions (2026-12-14)
+
+### Hosting and no-OTP decision
+- User selected etke.cc managed Matrix hosting and `chat.circle-spy.com` as the visitor-facing chat URL.
+- Prefer etke Cloud Hosting (provider-rented and provider-managed server); user does not want to administer AWS, Linux, or a VPS.
+- Visitors should not receive SMS or email OTPs. The display name is not verified identity.
+- Preferred design is an automatically provisioned pseudonymous Matrix account for each visitor/browser, with strong random credentials generated server-side and never exposed to other visitors. Apply rate limits, anti-abuse controls and expiration/revocation.
+- Evaluate Matrix guest access as a possible simpler alternative, but do not assume it supports the complete E2EE and recovery flow. The Synapse documentation warns that registration without verification is a spam/abuse vector; the Matrix spec documents guest key endpoints. Prove the exact guest + encrypted-room + device-key flow before choosing it.
+- If guest E2EE is not reliable, use a small serverless/edge provisioning function to create pseudonymous accounts without OTP. This still avoids managing a server, but GitHub Pages alone cannot safely hold privileged registration secrets.
+- Proposed service separation: `chat.circle-spy.com` (visitor UI), `matrix.circle-spy.com` (etke homeserver), `secure.circle-spy.com` (owner portal). Ask etke to confirm custom-domain support and exact DNS records before changing DNS.
+
 
 ### Website entry point
 - Reuse the existing top-right "Speak to an Investigator" call to action.
@@ -129,7 +146,7 @@ Proceed with Matrix only if the proof of concept satisfies all six requirements.
 
 
 ## Blockers before deployment
-- Hosting/VPS provider and account are not yet selected or connected.
+- etke.cc has been selected, but no order, payment, account, or managed server has been provisioned.
 - DNS access for proposed subdomains is not available in this repository.
 - No server secrets, administrator credentials, or recovery material have been created.
 - No Matrix E2EE client/server proof of concept or security review has been completed.
