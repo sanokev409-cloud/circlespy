@@ -171,10 +171,8 @@
       .check-list li::before { display: grid; width: 18px; height: 18px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(128, 229, 212, .6); color: var(--aqua); content: "✓"; font-size: 11px; }
 
       .gallery { padding-top: 86px; background: #0a1715; }
-      .gallery-grid { display: grid; grid-template-columns: 1.18fr .82fr 1fr 1fr; grid-template-rows: 225px 225px; gap: 12px; }
-      .gallery-item { position: relative; min-width: 0; overflow: hidden; background: var(--panel); }
-      .gallery-item:first-child { grid-row: span 2; }
-      .gallery-item:nth-child(4) { grid-column: span 2; }
+      .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 235px; gap: 12px; }
+      .gallery-item { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: var(--panel); }
       .gallery-item img { height: 100%; object-fit: cover; opacity: .8; transition: transform .6s, opacity .4s; }
       .gallery-item:hover img { transform: scale(1.05); opacity: 1; }
       .gallery-item::after { position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgba(4, 12, 11, .8)); content: ""; }
@@ -218,9 +216,7 @@
         .service-grid { grid-template-columns: repeat(2, 1fr); }
         .about-layout { grid-template-columns: 1fr 1fr; gap: 6%; }
         .about-visual { min-height: 420px; }
-        .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 250px 180px 180px; }
-        .gallery-item:first-child { grid-row: span 2; }
-        .gallery-item:nth-child(4) { grid-column: auto; }
+        .gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 190px; }
         .process-grid { grid-template-columns: repeat(2, 1fr); row-gap: 22px; }
       }
       @media (max-width: 600px) {
@@ -254,7 +250,7 @@
         .about-visual { min-height: 380px; order: 2; }
         .about-copy { order: 1; }
         .gallery { padding-top: 70px; }
-        .gallery-grid { grid-template-rows: 220px 155px 155px; gap: 8px; }
+        .gallery-grid { grid-auto-rows: 155px; gap: 8px; }
         .gallery-caption { right: 10px; bottom: 10px; left: 10px; font-size: 10px; }
         .process-grid { gap: 12px; }
         .process-step { padding-top: 14px; }
@@ -411,24 +407,60 @@
           </div>
           <div class="gallery-grid">
             <figure class="gallery-item">
-              <img src="assets/circle-digital-forensics.webp" alt="Digital forensics specialist working at a computer" loading="lazy">
-              <figcaption class="gallery-caption">The wider picture</figcaption>
+              <img src="IMG_0079.jpeg" alt="CircleSpy field image" loading="lazy" decoding="async">
+              <figcaption class="gallery-caption">CircleSpy field image</figcaption>
             </figure>
             <figure class="gallery-item">
-              <img src="assets/circle-forensic-evidence.webp" alt="Forensic evidence collection and examination" loading="lazy">
-              <figcaption class="gallery-caption">Details matter</figcaption>
+              <img src="IMG_0085.jpeg" alt="Investigation in focus" loading="lazy" decoding="async">
+              <figcaption class="gallery-caption">Investigation in focus</figcaption>
             </figure>
             <figure class="gallery-item">
-              <img src="assets/circle-crime-scene.webp" alt="Crime scene investigation and evidence collection" loading="lazy">
-              <figcaption class="gallery-caption">A measured approach</figcaption>
+              <img src="IMG_0086.jpeg" alt="A closer look at the details" loading="lazy" decoding="async">
+              <figcaption class="gallery-caption">A closer look at the details</figcaption>
             </figure>
             <figure class="gallery-item">
-              <img src="assets/circle-investigation-team.webp" alt="Investigation team working at a scene" loading="lazy">
-              <figcaption class="gallery-caption">Business clarity</figcaption>
+              <img src="IMG_0087.jpeg" alt="Professional investigative work" loading="lazy" decoding="async">
+              <figcaption class="gallery-caption">Professional investigative work</figcaption>
             </figure>
             <figure class="gallery-item">
-              <img src="assets/circle-digital-forensics.webp" alt="Digital investigation and forensic analysis" loading="lazy">
-              <figcaption class="gallery-caption">Start with a conversation</figcaption>
+              <img src="IMG_0088.jpeg" alt="Evidence and careful observation" loading="lazy" decoding="async">
+              <figcaption class="gallery-caption">Evidence and careful observation</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img src="IMG_0089.jpeg" alt="Business and personal enquiries" loading="lazy" decoding="async">
+              <figcaption class="gallery-caption">Business and personal enquiries</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img src="IMG_0090.jpeg" alt="A discreet, considered approach" loading="lazy" decoding="async">
+              <figcaption class="gallery-caption">A discreet, considered approach</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img src="assets/business-meeting-with-scales-of-justice-on-desk-2026-09-23-02-37-39-utc.jpg" alt="Business enquiries and due diligence" loading="lazy" decoding="async">
+              <figcaption class="gallery-caption">Business enquiries and due diligence</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img src="assets/business-professionals-in-meeting-at-office-workpl-2026-09-21-18-22-31-utc.jpg" alt="Professional collaboration" loading="lazy" decoding="async">
+              <figcaption class="gallery-caption">Professional collaboration</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img src="assets/circle-matrimonial-couple.webp" alt="Matrimonial enquiries" loading="lazy" decoding="async">
+              <figcaption class="gallery-caption">Matrimonial enquiries</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img src="assets/circle-matrimonial-portrait.webp" alt="Before an important commitment" loading="lazy" decoding="async">
+              <figcaption class="gallery-caption">Before an important commitment</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img src="assets/circle-wedding-ceremony.webp" alt="A new chapter begins" loading="lazy" decoding="async">
+              <figcaption class="gallery-caption">A new chapter begins</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img src="assets/circle-wedding-ritual.webp" alt="Matrimonial context" loading="lazy" decoding="async">
+              <figcaption class="gallery-caption">Matrimonial context</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img src="assets/Before You Say Yes_ Circle Spy Detective.png" alt="Before you say yes" loading="lazy" decoding="async">
+              <figcaption class="gallery-caption">Before you say yes</figcaption>
             </figure>
           </div>
         </div>
