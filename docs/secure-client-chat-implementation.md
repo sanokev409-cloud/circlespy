@@ -80,6 +80,57 @@ These hostnames are proposals only; no DNS or hosting changes have been made.
 - Text-only scope is enforced server-side, not merely hidden in the interface.
 - A documented retention and deletion policy is implemented and tested.
 
+
+## Confirmed interaction and UX decisions (2026-12-14)
+
+### Website entry point
+- Reuse the existing top-right "Speak to an Investigator" call to action.
+- Clicking it opens an accessible, mobile-friendly modal/pop-up rather than navigating immediately away.
+- The modal offers enquiry categories: matrimonial, corporate, missing person/property, employee/internal, digital/cyber, and other confidential matter.
+- After category selection, collect the client's name and show a short privacy notice before opening the conversation.
+- Provide a free-text first message and then a familiar one-to-one chat interface.
+- Do not send chat message text to Google Analytics or other tracking tools.
+- Keep the entry point disabled or clearly marked "coming soon" until the secure service is actually operational.
+
+### Administrator portal
+- Separate webpage at the proposed https://secure.circle-spy.com.
+- Username and password plus mandatory phishing-resistant FIDO2/WebAuthn security-key authentication.
+- Support YubiKey as a WebAuthn authenticator. Permit more than one registered key so the owner can keep a separately stored backup key.
+- Device enrollment and revocation are administrator-controlled; new devices must be verified before they can access message history.
+- Do not implement custom YubiKey challenge-response. Use standards-based WebAuthn and a maintained authentication library.
+- Provide an inbox, unread state, client display name, enquiry category, conversation history, and reply composer.
+- Do not show message contents in email or push notifications.
+
+## Encryption target: Criptext-inspired, Signal Protocol-based E2EE
+
+The user's requested "Criptext standard" is interpreted as the end-to-end encryption approach documented by Criptext, not as a request to copy Criptext's email product or claim compatibility with it.
+
+Criptext's published 2018 white paper says its email encryption system used the open-source Signal Protocol library, device-held private keys, ratcheting/ephemeral message keys, and optional key verification. It also documents an email-specific construction (including AES-256-CBC and HMAC-SHA256) for that product. This project must not blindly copy that legacy email-specific construction.
+
+For CircleSpy:
+- Target the current, maintained Signal Protocol specification/implementation and its supported session establishment and Double Ratchet design, subject to a feasibility and licensing review.
+- Use a maintained library; do not implement cryptographic primitives, key exchange, or ratchets ourselves.
+- Generate and keep private identity/session keys on the user's device where the selected client architecture supports it.
+- Encrypt message bodies before they leave the sending client; the relay/server stores and forwards ciphertext only.
+- Support identity-key verification (QR/safety-number or equivalent) and clear warnings when a contact/device key changes.
+- Ensure administrator multi-device access uses explicit device linking/verification and secure encrypted key transfer. Do not silently copy private keys to a new device.
+- Design for forward secrecy and post-compromise recovery as provided by the selected current protocol implementation.
+- Record that this is "Criptext-inspired / Signal Protocol-based" only after technical verification; do not state "Criptext certified", "Criptext compatible", or imply Criptext endorses CircleSpy.
+- A protocol name alone is not proof of correct E2EE. Require code review, threat modelling, security tests and preferably independent cryptographic review before launch.
+
+## Architecture decision gate
+
+The earlier Matrix/Synapse proposal remains one candidate, but it is not automatically accepted as the implementation. Before choosing Matrix or a custom Signal-Protocol-based client/relay, run a technical spike that proves:
+1. Browser client support for strong E2EE and identity verification.
+2. Secure one-to-one client-to-owner messaging.
+3. Owner's multi-device verification and encrypted history/key sharing.
+4. WebAuthn/YubiKey protection for the administrator portal.
+5. The relay/database cannot read message plaintext.
+6. No hidden fallback to unencrypted messaging.
+
+Choose the lowest-risk maintained architecture that satisfies all six. If Matrix cannot meet the desired branded UX and client key model without weakening security, evaluate a maintained Signal-Protocol-based messaging implementation instead. No bespoke crypto.
+
+
 ## Blockers before deployment
 - Hosting/VPS provider and account are not yet selected or connected.
 - DNS access for proposed subdomains is not available in this repository.
