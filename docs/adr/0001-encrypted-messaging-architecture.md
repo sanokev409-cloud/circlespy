@@ -1,7 +1,7 @@
 # Architecture Decision Record: CircleSpy encrypted messaging
 
 Date: 2026-12-14
-Status: Research complete; implementation choice gated on security and licensing review.
+Status: Decision accepted by product owner; Matrix E2EE selected for implementation. Production launch remains gated on deployment and security validation.
 
 ## Context
 CircleSpy requires a browser-based, one-to-one, text-only client chat; a separate owner-only inbox; named clients; one owner account across multiple verified devices; username/password plus YubiKey (FIDO2/WebAuthn); and a Criptext-inspired encryption design.
@@ -25,9 +25,11 @@ Criptext's 2018 white paper describes its email platform as built using the open
 - Therefore, using libsignal directly in CircleSpy is not automatically a lower-risk choice simply because it is Signal's own implementation.
 
 ## Decision
-Do not silently substitute Matrix for Signal Protocol or claim Matrix is Criptext-compatible. Do not start a production build on libsignal until external-use support, maintenance, integration feasibility and AGPL obligations have been reviewed.
+The product owner has explicitly accepted an end-to-end encryption approach other than Signal Protocol. Select **Matrix E2EE using the maintained matrix-js-sdk with Rust/WASM crypto and a self-hosted Matrix Synapse homeserver** as the implementation direction.
 
-Recommended next step: a short, isolated technical feasibility spike comparing (1) a Matrix-based E2EE system if the user accepts equivalent strong E2EE rather than exact Signal Protocol, and (2) a Signal-Protocol-based implementation using an actively maintained, externally supported implementation with acceptable commercial licensing. The spike must demonstrate browser support, device linking, owner multi-device history, WebAuthn admin authentication, server-blind message storage and secure client re-entry.
+This is not Signal Protocol, Criptext compatibility, or Criptext endorsement. Do not copy Criptext's email-specific AES/HMAC construction. Use the Matrix SDK's supported cryptographic implementation; do not write custom cryptography.
+
+Implementation must prove encrypted one-to-one rooms, client-side encryption/decryption, device verification, cross-signing/key backup, owner access from explicitly verified devices, and ciphertext-only server storage. Keep the public chat entry disabled until these tests and an independent security review pass. The Matrix server, database, TLS, backups and admin controls must be deployed and hardened separately from the static marketing site.
 
 ## Admin authentication
 Use standards-based WebAuthn/FIDO2 for YubiKey. Require password plus a registered security key for the admin portal. Allow at least two separately registered keys (primary and recovery). Device enrollment, credential revocation, session expiry, rate limits and recovery must be tested. WebAuthn is a separate authentication control; it does not encrypt chat messages.
