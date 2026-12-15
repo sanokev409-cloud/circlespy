@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>CircleSpy Secure Inbox — Mockup</title>
+  <style>
+    :root{color-scheme:dark;--bg:#071311;--panel:#10201c;--line:#294039;--gold:#d8b66a;--muted:#a9b9b1;--white:#f7f8f5}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#17352b 0,var(--bg) 55%);color:var(--white);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:24px}
+    main{width:min(100%,440px);background:rgba(16,32,28,.96);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:0 24px 80px #0008}
+    .mark{width:54px;height:54px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:25px;margin:0 auto 16px}
+    h1{text-align:center;font-size:25px;margin:0}.sub{text-align:center;color:var(--muted);margin:6px 0 24px;font-size:14px}
+    .notice{border:1px solid #6c5932;background:#2b2416;color:#ead8ae;border-radius:10px;padding:11px 13px;font-size:12px;margin-bottom:20px}
+    label{display:block;font-size:13px;color:#dce6e0;margin:15px 0 6px}
+    input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:9px;background:#091713;color:var(--white);font:inherit;outline:none}
+    input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8b66a22}
+    button{width:100%;border:0;border-radius:9px;padding:13px 15px;font:600 15px system-ui;cursor:pointer;margin-top:16px}
+    .primary{background:var(--gold);color:#17170f}.secondary{background:#1b3029;color:var(--white);border:1px solid var(--line)}
+    .divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;margin:18px 0}.divider:before,.divider:after{content:"";height:1px;background:var(--line);flex:1}
+    .foot{font-size:12px;color:var(--muted);text-align:center;margin:20px 0 0}
+    #message{display:none;margin-top:16px;border:1px solid var(--line);border-radius:9px;padding:12px;color:#dce6e0;font-size:13px}
+    .tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 8px;font-size:11px;color:var(--muted);margin:12px auto 0}
+    .center{text-align:center}
+  </style>
+</head>
+<body>
+<main>
+  <div class="center"><div class="mark" aria-hidden="true">C</div><span class="tag">DESIGN PREVIEW · NOT A LIVE LOGIN</span></div>
+  <h1>CircleSpy Secure Inbox</h1>
+  <p class="sub">Private administrator access</p>
+  <div class="notice"><strong>Prototype only.</strong> Do not enter a real username, password, recovery code or YubiKey details. This page does not create accounts or authenticate users.</div>
+  <form id="mockForm">
+    <label for="username">Administrator username</label>
+    <input id="username" name="username" autocomplete="off" placeholder="Choose a demo username" required>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Demo password only" required>
+    <label for="confirm">Confirm password</label>
+    <input id="confirm" name="confirm" type="password" autocomplete="new-password" placeholder="Re-enter demo password" required>
+    <button class="primary" type="submit">Preview account setup</button>
+  </form>
+  <div class="divider">SECURITY KEY PREVIEW</div>
+  <button class="secondary" id="keyButton" type="button">＋ Add a YubiKey (preview)</button>
+  <div id="message" role="status" aria-live="polite"></div>
+  <p class="foot">Real account creation will be enabled only after the secure backend, password hashing, WebAuthn registration, recovery and end-to-end encryption have been implemented and tested.</p>
+</main>
+<script>
+  const form=document.getElementById('mockForm'),message=document.getElementById('message');
+  function show(text){message.textContent=text;message.style.display='block'}
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    const p=document.getElementById('password').value,c=document.getElementById('confirm').value;
+    if(p!==c){show('The demo passwords do not match.');return}
+    show('Mockup only: the form is not sent or saved anywhere. No account has been created. This screen demonstrates the planned setup flow.');
+    form.reset();
+  });
+  document.getElementById('keyButton').addEventListener('click',()=>show('YubiKey registration is a visual placeholder. Real FIDO2/WebAuthn registration is not connected yet.'));
+</script>
+</body>
+</html>
