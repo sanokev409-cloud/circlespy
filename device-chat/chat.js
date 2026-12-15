@@ -20,7 +20,7 @@ if(!isAdmin){
 }else{
  load();renderThreads();
  const request=qs('#requestOtp'),verify=qs('#verifyOtp'),logout=qs('#adminLogout');
- request.onclick=async()=>{request.disabled=true;try{await api('/api/admin/request-otp',{email:'circlespy.agreements@proton.me'});qs('#otpMessage').textContent='A six-digit code has been sent to circlespy.agreements@proton.me.';qs('#otpEntry').classList.remove('hidden');qs('#otpCode').focus()}catch(e){qs('#otpMessage').textContent=e.message}finally{request.disabled=false}};
+ request.onclick=async()=>{request.disabled=true;try{await api('/api/admin/request-otp',{userId:'6363499280',email:'circlespy.agreements@proton.me'});qs('#otpMessage').textContent='A six-digit code has been sent to circlespy.agreements@proton.me.';qs('#otpEntry').classList.remove('hidden');qs('#otpCode').focus()}catch(e){qs('#otpMessage').textContent=e.message}finally{request.disabled=false}};
  verify.onclick=async()=>{verify.disabled=true;try{await api('/api/admin/verify-otp',{code:qs('#otpCode').value.trim()});qs('#otpMessage').textContent='Verified. Connecting…';connect()}catch(e){qs('#otpMessage').textContent=e.message}finally{verify.disabled=false}};
  logout.onclick=async()=>{try{await api('/api/admin/logout',{})}catch{}authenticated=false;if(socket)socket.close();qs('#inbox').classList.add('hidden');qs('#adminLogin').classList.remove('hidden');qs('#otpEntry').classList.add('hidden');qs('#otpMessage').textContent='Signed out.';status.textContent='Signed out'};
  api('/api/admin/session').then(s=>{if(s.authenticated)connect();else status.textContent='Email verification required'}).catch(()=>{status.textContent='Email verification required'});
