@@ -88,4 +88,12 @@ wss.on('connection',(ws,req)=>{
  });
  ws.on('close',()=>{clients.delete(ws);if(ws===adminSocket){adminSocket=null;for(const c of clients)if(c.role==='visitor')send(c,{type:'presence',online:false})}});
 });
+setInterval(()=>{
+ if(activeSession&&activeSession.expires<=Date.now()){
+  activeSession=null;
+  if(adminSocket&&adminSocket.readyState===WebSocket.OPEN){send(adminSocket,{type:'session-ended'});adminSocket.close(4001,'Investigator session expired')}
+  adminSocket=null;
+  for(const c of clients)if(c.role==='visitor')send(c,{type:'presence',online:false});
+ }
+},30000).unref();
 server.listen(PORT,'0.0.0.0',()=>console.log('CircleSpy chat listening on '+PORT));
