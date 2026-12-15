@@ -3,6 +3,7 @@ const http=require('http'),fs=require('fs'),path=require('path'),crypto=require(
 const PORT=Number(process.env.PORT||8787);
 const RESEND_API_KEY=process.env.RESEND_API_KEY;
 const ADMIN_EMAIL='circlespy.agreements@proton.me';
+const ADMIN_USER_ID='6363499280';
 const FROM_EMAIL=process.env.OTP_FROM_EMAIL||'CircleSpy Security <security@notify.circle-spy.com>';
 if(!RESEND_API_KEY){console.error('Set RESEND_API_KEY in the Render environment.');process.exit(1)}
 const root=__dirname,clients=new Set(),otpRequests=new Map(),ipLimits=new Map();
@@ -19,7 +20,7 @@ async function api(req,res,url){
  if(req.method==='POST'&&url.pathname==='/api/admin/request-otp'){
   if(limited(req,'otp',4,15*60*1000))return json(res,429,{error:'Too many code requests. Please wait 15 minutes.'});
   let body;try{body=await readBody(req)}catch{return json(res,400,{error:'Invalid request.'})}
-  if(String(body.email||'').trim().toLowerCase()!==ADMIN_EMAIL)return json(res,403,{error:'This email is not authorized for investigator access.'});
+  if(String(body.email||'').trim().toLowerCase()!==ADMIN_EMAIL||String(body.userId||'').trim()!==ADMIN_USER_ID)return json(res,403,{error:'This investigator account is not authorized.'});
   const code=String(crypto.randomInt(0,1000000)).padStart(6,'0'),salt=crypto.randomBytes(16).toString('hex'),hash=crypto.createHash('sha256').update(salt+code).digest('hex');
   otpRequests.set(ADMIN_EMAIL,{salt,hash,expires:Date.now()+OTP_TTL,attempts:0});
   const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+RESEND_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({from:FROM_EMAIL,to:[ADMIN_EMAIL],subject:'Your CircleSpy investigator sign-in code',text:'Your CircleSpy investigator sign-in code is '+code+'. It expires in 5 minutes. If you did not request this code, you can ignore this email.'})});
