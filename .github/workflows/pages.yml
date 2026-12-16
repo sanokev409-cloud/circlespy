@@ -32,6 +32,7 @@ jobs:
           cp index.html CNAME _site/
           cp secure-admin-preview.html _site/
           cp cyber-forensics.html _site/
+          cp victim-safety-store.html _site/
           cp -R assets _site/assets
           cp IMG_*.jpeg _site/
       - name: Upload website
