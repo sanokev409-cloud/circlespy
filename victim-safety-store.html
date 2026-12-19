@@ -29,63 +29,20 @@
 
 <script>
 (function(){
- const cart = new Map();
- const fmt = n => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n);
- const lines = document.getElementById('cart-lines');
- const count = document.getElementById('cart-count');
- const total = document.getElementById('cart-total');
- const wa = document.getElementById('cart-whatsapp');
- const pp = document.getElementById('cart-paypal');
+ const cart=new Map(), GST_RATE=.18;
+ const fmt=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(n);
+ const lines=document.getElementById('cart-lines'),count=document.getElementById('cart-count'),subtotalEl=document.getElementById('cart-subtotal'),gstEl=document.getElementById('cart-gst'),totalEl=document.getElementById('cart-total'),wa=document.getElementById('cart-whatsapp'),pp=document.getElementById('cart-paypal');
+ function totals(){const items=[...cart.values()],subtotal=items.reduce((s,x)=>s+x.price*x.qty,0),gst=subtotal*GST_RATE;return {items,subtotal,gst,total:subtotal+gst};}
  function render(){
-   const items = [...cart.values()];
-   const qty = items.reduce((s,x)=>s+x.qty,0);
-   const sum = items.reduce((s,x)=>s+x.price*x.qty,0);
-   count.textContent = qty + (qty===1?' item':' items');
-   total.textContent = fmt(sum);
-   lines.innerHTML = '';
-   if(!items.length){ lines.textContent='Your cart is empty. Add a product above to begin.'; wa.disabled=true; pp.disabled=true; return; }
-   items.forEach(item=>{
-     const row=document.createElement('div');
-     row.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);flex-wrap:wrap';
-     const label=document.createElement('span');
-     label.textContent=item.sku+' · '+item.name+' — '+fmt(item.price)+' each';
-     const controls=document.createElement('span');
-     controls.style.cssText='display:flex;align-items:center;gap:8px';
-     const minus=document.createElement('button'); minus.type='button'; minus.className='btn alt'; minus.textContent='−'; minus.setAttribute('aria-label','Decrease quantity');
-     const q=document.createElement('strong'); q.textContent=String(item.qty);
-     const plus=document.createElement('button'); plus.type='button'; plus.className='btn alt'; plus.textContent='+';
-     const remove=document.createElement('button'); remove.type='button'; remove.className='btn alt'; remove.textContent='Remove';
-     minus.addEventListener('click',()=>{item.qty--;if(item.qty<=0)cart.delete(item.sku);render()});
-     plus.addEventListener('click',()=>{item.qty++;render()});
-     remove.addEventListener('click',()=>{cart.delete(item.sku);render()});
-     controls.append(minus,q,plus,remove); row.append(label,controls); lines.append(row);
-   });
-   wa.disabled=false; pp.disabled=false;
+  const t=totals(),qty=t.items.reduce((s,x)=>s+x.qty,0);count.textContent=qty+(qty===1?' item':' items');subtotalEl.textContent=fmt(t.subtotal);gstEl.textContent=fmt(t.gst);totalEl.textContent=fmt(t.total);lines.innerHTML='';
+  if(!t.items.length){lines.textContent='Your cart is empty. Add a product above to begin.';wa.disabled=true;pp.disabled=true;return;}
+  t.items.forEach(item=>{const row=document.createElement('div');row.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);flex-wrap:wrap';const label=document.createElement('span');label.textContent=item.sku+' · '+item.name+' — '+fmt(item.price)+' each · Line total '+fmt(item.price*item.qty);const controls=document.createElement('span');controls.style.cssText='display:flex;align-items:center;gap:8px';const minus=document.createElement('button');minus.type='button';minus.className='btn alt';minus.textContent='−';minus.setAttribute('aria-label','Decrease quantity');const q=document.createElement('strong');q.textContent=String(item.qty);const plus=document.createElement('button');plus.type='button';plus.className='btn alt';plus.textContent='+';const remove=document.createElement('button');remove.type='button';remove.className='btn alt';remove.textContent='Remove';minus.addEventListener('click',()=>{item.qty--;if(item.qty<=0)cart.delete(item.sku);render()});plus.addEventListener('click',()=>{item.qty++;render()});remove.addEventListener('click',()=>{cart.delete(item.sku);render()});controls.append(minus,q,plus,remove);row.append(label,controls);lines.append(row);});wa.disabled=false;pp.disabled=false;
  }
- document.querySelectorAll('.cart-add').forEach(btn=>btn.addEventListener('click',()=>{
-   const sku=btn.dataset.sku, existing=cart.get(sku);
-   if(existing) existing.qty++; else cart.set(sku,{sku,name:btn.dataset.name,price:Number(btn.dataset.price),qty:1});
-   render();
-   document.getElementById('circle-cart').scrollIntoView({behavior:'smooth',block:'nearest'});
- }));
+ document.querySelectorAll('.cart-add').forEach(btn=>btn.addEventListener('click',()=>{const sku=btn.dataset.sku,existing=cart.get(sku);if(existing)existing.qty++;else cart.set(sku,{sku,name:btn.dataset.name,price:Number(btn.dataset.price),qty:1});render();document.getElementById('circle-cart').scrollIntoView({behavior:'smooth',block:'nearest'})}));
  document.getElementById('cart-clear').addEventListener('click',()=>{cart.clear();render()});
- function message(kind){
-   const items=[...cart.values()];
-   if(!items.length)return;
-   const detail=items.map(x=>x.sku+' | '+x.name+' | Qty '+x.qty+' | '+fmt(x.price*x.qty)).join('\n');
-   const sum=items.reduce((s,x)=>s+x.price*x.qty,0);
-   const text='Hello CircleSpy, I would like to enquire about the following products:\n'+detail+'\nIndicative total: '+fmt(sum)+'\nPlease confirm availability, final specifications, taxes, shipping and the written quotation. '+(kind==='paypal'?'I would like to receive a PayPal invoice/payment link if eligible.':'Please share the next steps for my enquiry.');
-   window.open('https://wa.me/916363499280?text='+encodeURIComponent(text),'_blank','noopener');
- }
- wa.addEventListener('click',()=>message('whatsapp'));
- pp.addEventListener('click',()=>message('paypal'));
-
- document.querySelectorAll('.product-buy').forEach(btn=>btn.addEventListener('click',()=>{
-   const name=btn.dataset.name||'Selected CircleSpy product';
-   const price=btn.dataset.price||'To be confirmed';
-   const text='Hello CircleSpy, I would like to buy / request a quotation for: '+name+'. Listed price: '+price+'. Please confirm exact specifications, availability, final price, applicable GST, delivery, warranty and payment instructions before I pay.';
-   window.open('https://wa.me/916363499280?text='+encodeURIComponent(text),'_blank','noopener');
- }));
+ function message(kind){const t=totals();if(!t.items.length)return;const detail=t.items.map(x=>x.sku+' | '+x.name+' | Qty '+x.qty+' | '+fmt(x.price*x.qty)).join('\n');const text='Hello CircleSpy, I would like to enquire about these products:\n'+detail+'\nSubtotal before GST: '+fmt(t.subtotal)+'\nEstimated GST (18%): '+fmt(t.gst)+'\nEstimated total including GST: '+fmt(t.total)+'\nPlease verify the applicable GST rate/classification and confirm the final tax invoice, availability, specifications and delivery before payment. '+(kind==='paypal'?'Please send a PayPal invoice/payment link for the confirmed amount.':'Please share the next steps for my order enquiry.');window.open('https://wa.me/916363499280?text='+encodeURIComponent(text),'_blank','noopener');}
+ wa.addEventListener('click',()=>message('whatsapp'));pp.addEventListener('click',()=>message('paypal'));
+ document.querySelectorAll('.product-buy').forEach(btn=>btn.addEventListener('click',()=>{const text='Hello CircleSpy, I would like to buy / request a quotation for: '+(btn.dataset.name||'Selected product')+'. Listed price: '+(btn.dataset.price||'To be confirmed')+'. Please confirm specifications, availability, applicable GST classification/rate, final total, delivery, warranty and payment instructions before payment.';window.open('https://wa.me/916363499280?text='+encodeURIComponent(text),'_blank','noopener')}));
  render();
 })();
 </script>
@@ -107,8 +64,11 @@
 <div class="card" style="margin-top:20px;gap:14px" id="circle-cart">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3 style="margin:0">Your cart <span id="cart-count" class="pill">0 items</span></h3><button id="cart-clear" class="btn alt" type="button">Clear cart</button></div>
 <div id="cart-lines" class="muted">Your cart is empty. Add a product above to begin.</div>
-<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:12px"><strong>Indicative cart total</strong><strong id="cart-total" class="price" style="margin:0">₹0</strong></div>
-<p class="small">This is an enquiry cart, not a confirmed order. Final price, GST, stock, delivery and product specifications are confirmed in a written quotation.</p>
+<div style="border-top:1px solid var(--line);padding-top:12px;display:grid;gap:6px">
+<div style="display:flex;justify-content:space-between;gap:12px"><span>Subtotal (before GST)</span><strong id="cart-subtotal">₹0</strong></div>
+<div style="display:flex;justify-content:space-between;gap:12px"><span>Estimated GST (18%)</span><strong id="cart-gst">₹0</strong></div>
+<div style="display:flex;justify-content:space-between;gap:12px;font-size:18px"><strong>Estimated total (including GST)</strong><strong id="cart-total" class="price" style="margin:0">₹0</strong></div></div>
+<p class="small">GST is an 18% planning estimate only, not a tax determination. The applicable rate and treatment can vary by product/service classification and will be verified against the HSN/SAC code and shown on the final tax invoice. The written quotation confirms the final payable amount before payment.</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap"><button id="cart-whatsapp" class="btn" type="button" disabled>Request details on WhatsApp</button><button id="cart-paypal" class="btn alt" type="button" disabled>Request PayPal invoice</button></div>
 <p class="small">WhatsApp opens a pre-filled message containing the selected item IDs and quantities. Choosing the PayPal option requests a PayPal invoice/payment link; direct PayPal checkout will be enabled after CircleSpy supplies and verifies its PayPal Business payment link. No payment is processed automatically by this static website.</p>
 </div>
