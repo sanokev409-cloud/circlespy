@@ -35,7 +35,7 @@
  const badge=document.getElementById('header-cart-count');
  function refresh(){if(badge)badge.textContent=String(read().reduce((n,x)=>n+x.qty,0))}
  document.querySelectorAll('.card').forEach((card,i)=>{
-  const buy=card.querySelector('.product-buy');if(!buy||card.querySelector('.catalog-add'))return;
+  const buy=card.querySelector('.product-buy');if(!buy||card.querySelector('.catalog-add')||card.querySelector('.cart-add'))return;
   const name=buy.dataset.name||card.querySelector('h3')?.textContent?.trim()||'Selected product';
   const raw=(buy.dataset.price||card.querySelector('.price')?.textContent||'').replace(/,/g,'');
   const m=raw.match(/₹\s*(\d+(?:\.\d+)?)/);const fixed=!!m&&!/[–—-]|\bfrom\b/i.test(raw);
