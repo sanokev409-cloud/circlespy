@@ -34,6 +34,7 @@ jobs:
           cp cyber-forensics.html _site/
           cp insights.html _site/
           cp victim-safety-store.html _site/
+          cp cart.html _site/
           cp -R assets _site/assets
           cp IMG_*.jpeg _site/
       - name: Upload website
