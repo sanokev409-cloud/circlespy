@@ -31,6 +31,7 @@ jobs:
           mkdir -p _site
           cp index.html CNAME _site/
           cp secure-admin-preview.html _site/
+          cp presentations.html _site/
           cp cyber-forensics.html _site/
           cp insights.html _site/
           cp small-business-incident-recovery.html _site/
