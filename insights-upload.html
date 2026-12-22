@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>CircleSpy Insights Image Setup</title>
+<style>
+:root{color-scheme:dark;--bg:#071311;--panel:#0c1b19;--mint:#80e5d4;--muted:#a4b4af;--line:rgba(207,238,230,.16)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 0,rgba(66,199,181,.15),transparent 40%),var(--bg);color:#f0f3ef;font:15px/1.6 system-ui,sans-serif}.wrap{width:min(760px,calc(100% - 32px));margin:8vh auto}.eyebrow{color:var(--mint);font-size:11px;letter-spacing:.17em;text-transform:uppercase;font-weight:700}h1{font-size:clamp(32px,6vw,48px);line-height:1.1;letter-spacing:-.04em;margin:14px 0}p{color:#c2cec9}.panel{background:var(--panel);border:1px solid var(--line);padding:26px;margin:24px 0}.steps{padding-left:20px;color:#c2cec9}.steps li{margin:8px 0}input[type=file]{display:block;width:100%;margin:18px 0;padding:18px;border:1px dashed #53766c;background:#071311;color:#f0f3ef}button{border:0;background:var(--mint);color:#071311;padding:13px 20px;font-weight:800;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}#status{white-space:pre-wrap;background:#071311;border:1px solid var(--line);padding:16px;margin-top:20px;color:#c2cec9;min-height:54px}.small{font-size:12px;color:var(--muted)}a{color:var(--mint)}
+</style></head>
+<body><main class="wrap">
+<div class="eyebrow">CircleSpy · Supabase Storage</div>
+<h1>Publish the Insights gallery images.</h1>
+<p>This one-time setup page uploads the supplied, optimized image set to the public <strong>insights</strong> Storage bucket. The main Insights page already contains the captions and gallery layout.</p>
+<section class="panel">
+<h2>Upload steps</h2>
+<ol class="steps">
+<li>Download <strong>circlespy-insights-images-webp.zip</strong> from the ChatGPT conversation.</li>
+<li>Extract the ZIP file on your computer or phone.</li>
+<li>Select all 20 <code>.webp</code> files below, then start the upload.</li>
+<li>When all files report as uploaded or already present, open <a href="insights.html">Insights</a> and refresh the page.</li>
+</ol>
+<label for="files"><strong>Select the 20 optimized WebP images</strong></label>
+<input id="files" type="file" accept=".webp,image/webp" multiple>
+<button id="upload" type="button">Upload approved gallery images</button>
+<div id="status" role="status" aria-live="polite">No files selected.</div>
+<p class="small">For safety, uploads are limited by Supabase Storage policy to the 20 filenames prepared for this gallery. This page cannot overwrite or delete existing files. Uploaded images are public because they are used on the public website.</p>
+</section>
+<p class="small">After successful upload, this helper page can be removed from the repository. It is not linked in the public site navigation.</p>
+</main>
+<script>
+(() => {
+const SUPABASE_URL = "https://zdcwhsjdllqwpxipgkbx.supabase.co";
+const SUPABASE_KEY = "sb_publishable_wNfNEj9isuK2w41sjQeK4w_IBHUF9TN";
+const allowed = new Set(["premarital-verification.webp","mission-investigation-support.webp","digital-evidence-care.webp","clarity-investigation-questions.webp","vision-professional-investigator.webp","right-detective-investigation.webp","considered-client-enquiry.webp","forensic-evidence-workflow.webp","cybersecurity-continuous-visibility.webp","cybersecurity-services.webp","security-delivery-framework.webp","incident-response-workflow.webp","disciplined-cyber-response.webp","cyber-threat-monitoring.webp","circlespy-investigations-cover.webp","investigative-clarity.webp","investigations-vision-and-mission.webp","follow-the-facts.webp","careful-investigative-methods.webp","why-circlespy.webp"]);
+const picker = document.getElementById("files");
+const button = document.getElementById("upload");
+const status = document.getElementById("status");
+picker.addEventListener("change", () => {
+  status.textContent = picker.files.length + " file(s) selected.";
+});
+button.addEventListener("click", async () => {
+  const files = [...picker.files];
+  if (!files.length) { status.textContent = "Choose the extracted WebP files first."; return; }
+  const invalid = files.filter(f => !allowed.has(f.name) || f.type !== "image/webp" || f.size > 5 * 1024 * 1024);
+  if (invalid.length) {
+    status.textContent = "Some files are not part of the approved 20-image set or are not valid WebP files:\n" + invalid.map(f => f.name).join("\n");
+    return;
+  }
+  const unique = new Map(files.map(f => [f.name, f]));
+  if (unique.size !== 20) {
+    status.textContent = "Please select all 20 unique .webp files. Found " + unique.size + " approved file(s).";
+    return;
+  }
+  button.disabled = true;
+  let uploaded = 0, existing = 0, failed = [];
+  status.textContent = "Uploading 20 image files to Supabase…";
+  for (const file of unique.values()) {
+    const path = "gallery/" + encodeURIComponent(file.name);
+    try {
+      const response = await fetch(SUPABASE_URL + "/storage/v1/object/insights/" + path, {
+        method: "POST",
+        headers: { "apikey": SUPABASE_KEY, "Content-Type": "image/webp", "x-upsert": "false" },
+        body: file
+      });
+      if (response.ok) uploaded++;
+      else if (response.status === 409) existing++;
+      else {
+        const detail = await response.text();
+        failed.push(file.name + " — " + response.status + " " + detail.slice(0, 160));
+      }
+      status.textContent = "Processed " + (uploaded + existing + failed.length) + "/20 · uploaded " + uploaded + " · already present " + existing + " · failed " + failed.length;
+    } catch (error) {
+      failed.push(file.name + " — " + (error && error.message ? error.message : "network error"));
+    }
+  }
+  status.textContent = "Upload complete.\nUploaded: " + uploaded + "\nAlready present: " + existing + "\nFailed: " + failed.length + (failed.length ? "\n\n" + failed.join("\n") : "") + (failed.length ? "" : "\n\nAll gallery files are ready. Refresh insights.html to view the images.");
+  button.disabled = false;
+});
+})();
+</script>
+</body></html>
