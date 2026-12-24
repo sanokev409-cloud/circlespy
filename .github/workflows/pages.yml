@@ -29,20 +29,8 @@ jobs:
       - name: Prepare site files
         run: |
           mkdir -p _site
-          cp index.html CNAME _site/
-          cp secure-admin-preview.html _site/
-          cp presentations.html _site/
-          cp enterprise-cybersecurity.html _site/
-          cp cyber-forensics.html _site/
-          cp insights.html _site/
-          cp small-business-incident-recovery.html _site/
-          cp professional-services-account-takeover.html _site/
-          cp ecommerce-web-application-intrusion.html _site/
-          cp ransomware-readiness-and-recovery.html _site/
-          cp cloud-data-exposure-and-leak-response.html _site/
-          cp financial-fraud-scam-investigations-and-forensic-examination.html _site/
-          cp victim-safety-store.html _site/
-          cp cart.html _site/
+          cp *.html _site/
+          cp CNAME _site/
           cp -R assets _site/assets
           cp IMG_*.jpeg _site/
       - name: Upload website
