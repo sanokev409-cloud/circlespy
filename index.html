@@ -241,6 +241,18 @@
       .chat-dialog-head strong { font:700 13px var(--display); letter-spacing:.06em; }
       .chat-dialog-close { width:38px; height:38px; border:1px solid var(--line); border-radius:50%; background:transparent; color:var(--paper); font-size:22px; cursor:pointer; }
       .chat-dialog iframe { display:block; width:100%; height:calc(100% - 63px); border:0; background:#071311; }
+      .enquiry-dialog { width:min(560px,calc(100% - 28px)); max-height:min(86vh,760px); padding:0; border:1px solid rgba(128,229,212,.38); border-radius:16px; background:#0c1b19; color:var(--paper); box-shadow:0 24px 90px #000b; }
+      .enquiry-dialog::backdrop { background:rgba(0,0,0,.8); backdrop-filter:blur(5px); }
+      .enquiry-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:20px 22px 14px; border-bottom:1px solid var(--line); }
+      .enquiry-head h2 { margin:0; font-size:22px; letter-spacing:-.03em; }
+      .enquiry-body { padding:18px 22px 22px; }
+      .enquiry-body > p { margin:0 0 16px; color:var(--muted); font-size:13px; }
+      .enquiry-options { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+      .enquiry-option { min-height:58px; padding:12px 14px; border:1px solid var(--line); border-radius:8px; background:#102421; color:var(--paper); text-align:left; font:600 13px var(--sans); cursor:pointer; transition:border-color .2s,background .2s; }
+      .enquiry-option:hover,.enquiry-option:focus-visible { border-color:var(--aqua); background:#15302b; outline:none; }
+      .enquiry-option span { display:block; margin-top:3px; color:var(--muted); font-size:11px; font-weight:400; }
+      .enquiry-note { margin-top:16px !important; font-size:11px !important; }
+      @media(max-width:480px) { .enquiry-options { grid-template-columns:1fr; } .enquiry-head,.enquiry-body { padding-inline:16px; } }
 
       @media (max-width: 850px) {
         .nav-links { gap: 16px; }
@@ -569,18 +581,47 @@
       </div>
     </footer>
     <a class="button mobile-cta" href="tel:+916363499280">Call CircleSpy · +91 63634 99280</a>
+    <dialog class="enquiry-dialog" id="enquiryDialog" aria-labelledby="enquiryTitle">
+      <div class="enquiry-head">
+        <div><span class="eyebrow">CircleSpy · Confidential enquiry</span><h2 id="enquiryTitle">How can we assist you?</h2></div>
+        <button class="chat-dialog-close" type="button" data-enquiry-close aria-label="Close enquiry options">×</button>
+      </div>
+      <div class="enquiry-body">
+        <p>Please choose the service you would like to discuss. WhatsApp will open with your selection included in the message.</p>
+        <div class="enquiry-options">
+          <button class="enquiry-option" type="button" data-enquiry="Pre-matrimonial investigation">Pre-matrimonial investigation<span>Before marriage · Background verification</span></button>
+          <button class="enquiry-option" type="button" data-enquiry="Post-matrimonial investigation">Post-matrimonial investigation<span>Marital and relationship concerns</span></button>
+          <button class="enquiry-option" type="button" data-enquiry="Theft case">Theft case<span>Property, workplace or business theft</span></button>
+          <button class="enquiry-option" type="button" data-enquiry="Missing person case">Missing person case<span>Assistance with locating a missing person</span></button>
+          <button class="enquiry-option" type="button" data-enquiry="Enterprise cybersecurity">Enterprise cybersecurity<span>Cyber defence, incident response and forensics</span></button>
+          <button class="enquiry-option" type="button" data-enquiry="Corporate investigation">Corporate investigation<span>Employee, vendor and due-diligence matters</span></button>
+          <button class="enquiry-option" type="button" data-enquiry="Cybercrime and digital forensics">Cybercrime and digital forensics<span>Digital incidents and evidence support</span></button>
+          <button class="enquiry-option" type="button" data-enquiry="Other / General enquiry">Other / General enquiry<span>Something else? Tell us briefly.</span></button>
+        </div>
+        <p class="enquiry-note">You can continue without entering your name or phone number here. Please avoid sharing highly sensitive information in your first message.</p>
+      </div>
+    </dialog>
     <script>
       (() => {
-        const whatsappUrl = 'https://wa.me/916363499280?text=' + encodeURIComponent('Hello CircleSpy, I would like to make an enquiry. Please guide me on how you can assist.');
-        document.querySelectorAll('[data-wa-open]').forEach(link => {
-          link.href = whatsappUrl;
-          link.target = '_blank';
-          link.rel = 'noopener noreferrer';
-          link.addEventListener('click', event => {
-            event.preventDefault();
-            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-          });
-        });
+        const dialog = document.getElementById('enquiryDialog');
+        const openers = document.querySelectorAll('[data-wa-open]');
+        const closeButton = document.querySelector('[data-enquiry-close]');
+        const options = document.querySelectorAll('[data-enquiry]');
+        const openDialog = event => {
+          event.preventDefault();
+          if (typeof dialog.showModal === 'function') dialog.showModal();
+          else window.location.href = 'https://wa.me/916363499280?text=' + encodeURIComponent('Hello CircleSpy, I would like to make an enquiry.');
+        };
+        openers.forEach(link => link.addEventListener('click', openDialog));
+        closeButton.addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+        options.forEach(option => option.addEventListener('click', () => {
+          const category = option.getAttribute('data-enquiry');
+          const message = 'Hello CircleSpy, I would like to enquire about: ' + category + '. Please guide me on the next steps.';
+          const whatsappUrl = 'https://wa.me/916363499280?text=' + encodeURIComponent(message);
+          window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+          dialog.close();
+        }));
       })();
     </script>
   </body>
