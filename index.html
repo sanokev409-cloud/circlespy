@@ -569,58 +569,17 @@
       </div>
     </footer>
     <a class="button mobile-cta" href="tel:+916363499280">Call CircleSpy · +91 63634 99280</a>
-    <dialog class="chat-dialog" id="whatsappEnquiry" aria-label="Send a CircleSpy enquiry on WhatsApp">
-      <div class="chat-dialog-head"><strong>CIRCLESPY · PRIVATE ENQUIRY</strong><button class="chat-dialog-close" id="waDialogClose" type="button" aria-label="Close enquiry">×</button></div>
-      <form id="whatsappEnquiryForm" class="wa-enquiry-form">
-        <p class="wa-intro">Choose the service you need and tell us briefly how we can help. Your enquiry will open in WhatsApp for you to review and send.</p>
-        <label for="waName">Your name</label><input id="waName" name="name" autocomplete="name" required maxlength="100" placeholder="Enter your name">
-        <label for="waMobile">Mobile number</label><input id="waMobile" name="mobile" type="tel" autocomplete="tel" required maxlength="25" placeholder="Your contact number">
-        <label for="waType">Select an enquiry type</label>
-        <select id="waType" name="type" required>
-          <option value="">Choose a service</option>
-          <option>Pre-matrimonial investigation</option><option>Post-matrimonial investigation</option>
-          <option>Personal investigation / missing person</option><option>Corporate investigation</option>
-          <option>Enterprise Cybersecurity</option><option>Cybercrime complaint and incident coordination</option>
-          <option>Digital forensics / incident response</option><option>Victim Safety Store / security products</option>
-          <option>Other enquiry</option>
-        </select>
-        <label for="waDetails">What would you like help with?</label><textarea id="waDetails" name="details" rows="4" maxlength="1500" placeholder="Briefly describe your requirement (please do not include passwords, OTPs or highly sensitive information)."></textarea>
-        <label class="wa-consent"><input id="waConsent" type="checkbox" required><span>I agree to share these enquiry details with CircleSpy through WhatsApp so the team can respond.</span></label>
-        <button class="button wa-submit" type="submit">Continue to WhatsApp ↗</button>
-        <p class="wa-note">WhatsApp will open with your message pre-filled. You must press Send in WhatsApp to submit it. No message is sent automatically from this website.</p>
-      </form>
-    </dialog>
-    <style>
-      .wa-enquiry-form{display:grid;gap:9px;padding:20px;color:#f5f4f1}.wa-enquiry-form label{font-size:12px;font-weight:700;color:#e9e3dc}.wa-enquiry-form input:not([type=checkbox]),.wa-enquiry-form select,.wa-enquiry-form textarea{width:100%;padding:11px 12px;background:#101112;color:#f5f4f1;border:1px solid rgba(255,255,255,.2);border-radius:4px;font:14px var(--sans)}.wa-enquiry-form textarea{resize:vertical}.wa-enquiry-form .wa-consent{display:flex;align-items:flex-start;gap:9px;font-weight:400;line-height:1.45}.wa-consent input{margin-top:3px}.wa-submit{width:100%;justify-content:center;cursor:pointer}.wa-intro,.wa-note{font-size:12px;color:#b8b5b0;margin:0 0 5px}.wa-note{margin-top:3px}
-    </style>
     <script>
       (() => {
-        const dialog = document.getElementById('whatsappEnquiry');
-        const close = document.getElementById('waDialogClose');
-        const form = document.getElementById('whatsappEnquiryForm');
+        const whatsappUrl = 'https://wa.me/916363499280?text=' + encodeURIComponent('Hello CircleSpy, I would like to make an enquiry. Please guide me on how you can assist.');
         document.querySelectorAll('[data-wa-open]').forEach(link => {
+          link.href = whatsappUrl;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
           link.addEventListener('click', event => {
             event.preventDefault();
-            if (typeof dialog.showModal === 'function') dialog.showModal();
-            else dialog.setAttribute('open', '');
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
           });
-        });
-        close.addEventListener('click', () => dialog.close());
-        dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-        form.addEventListener('submit', event => {
-          event.preventDefault();
-          if (!form.reportValidity()) return;
-          const data = new FormData(form);
-          const message = [
-            'Hello CircleSpy, I would like to make an enquiry.',
-            'Name: ' + data.get('name'),
-            'Mobile: ' + data.get('mobile'),
-            'Enquiry type: ' + data.get('type'),
-            'Requirement: ' + (data.get('details') || 'I would like to discuss this with an investigator.'),
-            'Source: CircleSpy website'
-          ].join('\n');
-          window.open('https://wa.me/916363499280?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
-          dialog.close();
         });
       })();
     </script>
